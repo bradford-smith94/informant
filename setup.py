@@ -21,7 +21,7 @@ setup(
             'html2text',
             'python-dateutil',
             'CacheControl',
-            'lockfile',
+            'filelock',
             'psutil'
         ],
         entry_points={
