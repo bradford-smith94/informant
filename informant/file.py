@@ -43,6 +43,7 @@ def save_datfile():
         return
     filename = InformantConfig().get_savefile()
     try:
+        os.makedirs(os.path.dirname(filename), exist_ok=True)
         # then open as write to save updated list
         with open(filename, 'wb') as pickle_file:
             pickle.dump(readlist, pickle_file)

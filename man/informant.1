@@ -98,21 +98,22 @@ environment variable.
 
 .TP
 .BR \-\-no\-cache
-Do not consider the cache (/var/cache/informant/) when fetching feeds (this
-could likely result in slower feed fetching but more up to date results). Using
-this may be helpful to verify issues running informant due to the cache.
+Do not consider the cache (~/.cache/informant/) when fetching feeds (this could
+likely result in slower feed fetching but more up to date results). Using this
+may be helpful to verify issues running informant due to the cache.
 
 .TP
 .BR \-\-clear-cache
-Empty the cache directory (/var/cache/informant/) before fetching the feed(s).
+Empty the cache directory (~/.cache/informant/) before fetching the feed(s).
 
 .TP
 .BR \-\-clear-readlist
-Empty the save file of read news items (/var/lib/informant.dat by default), this
-will mean that any previously read news items returned in the feed will need to
-be read again. The news feed only returns a set amount of files and over time
-there may end up being items in the save file that are no longer returned when
-fetching the feed, this option can be used to cleanup the save file.
+Empty the save file of read news items (~/.local/state/informant/informant.dat
+by default), this will mean that any previously read news items returned in
+the feed will need to be read again. The news feed only returns a set amount of
+files and over time there may end up being items in the save file that are no
+longer returned when fetching the feed, this option can be used to cleanup the
+save file.
 
 By clearing the save file and then marking everything as read you effectively
 remove all the old items from the save file:
