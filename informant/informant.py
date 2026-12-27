@@ -119,14 +119,19 @@ def read_cmd(feed):
             entry.mark_as_read()
     else:
         if argv[ITEM_ARG]:
+            entry = None
             try:
-                item = int(argv[ITEM_ARG])
-                entry = feed[item]
+                index = int(argv[ITEM_ARG])
+                if 0 <= index < len(feed):
+                    entry = feed[index]
             except ValueError:
-                for entry in feed:
-                    if entry.title == item:
+                for candidate in feed:
+                    if candidate.title == argv[ITEM_ARG]:
+                        entry = candidate
                         break
-                #NOTE: this will read the oldest unread item if no matches are found
+            if entry is None:
+                ui.err_print('No news item matches "{}"'.format(argv[ITEM_ARG]))
+                sys.exit(1)
             ui.pretty_print_item(entry)
             entry.mark_as_read()
         else:
