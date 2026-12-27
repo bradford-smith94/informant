@@ -16,8 +16,16 @@ CLRCACHE_OPT = '--clear-cache'
 CLRREAD_OPT = '--clear-readlist'
 PAGER_OPT = '--pager'
 
-FILE_DEFAULT = '/var/lib/informant.dat' # readlist save file
-CACHE_DEFAULT = '/var/cache/informant' # http caching
+# readlist save file
+FILE_DEFAULT = os.path.join(
+        os.environ.get('XDG_STATE_HOME') or os.path.expanduser('~/.local/state'),
+        'informant', 'informant.dat',
+)
+# http caching
+CACHE_DEFAULT = os.path.join(
+        os.environ.get('XDG_CACHE_HOME') or os.path.expanduser('~/.cache'),
+        'informant',
+)
 CONFIG_BASE = 'informantrc.json' # user config
 PAGER_DEFAULT = os.environ.get('INFORMANT_PAGER', default=None)
 
